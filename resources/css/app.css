@@ -9,31 +9,70 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --color-zinc-50: #fafafa;
-    --color-zinc-100: #f5f5f5;
-    --color-zinc-200: #e5e5e5;
-    --color-zinc-300: #d4d4d4;
-    --color-zinc-400: #a3a3a3;
-    --color-zinc-500: #737373;
-    --color-zinc-600: #525252;
-    --color-zinc-700: #404040;
-    --color-zinc-800: #262626;
-    --color-zinc-900: #171717;
-    --color-zinc-950: #0a0a0a;
+    /* Neutros com subtom verde-sálvia (claro) e floresta (escuro): todo o app e o Flux herdam */
+    --color-zinc-50: #f6fbf8;
+    --color-zinc-100: #ebf5ef;
+    --color-zinc-200: #d9eadf;
+    --color-zinc-300: #bcd6c8;
+    --color-zinc-400: #86a897;
+    --color-zinc-500: #587868;
+    --color-zinc-600: #44604f;
+    --color-zinc-700: #324a3d;
+    --color-zinc-800: #213328;
+    --color-zinc-900: #162219;
+    --color-zinc-950: #0d1510;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    --color-accent: #2e7d5b;
+    --color-accent-content: #25684a;
+    --color-accent-foreground: #ffffff;
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent: #86d4ae;
+        --color-accent-content: #a6e3c4;
+        --color-accent-foreground: #0f2a1e;
     }
+}
+
+:root {
+    --neuro-a: url('data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 520 520%22 fill%3D%22none%22 stroke%3D%22%239ed4b6%22 stroke-width%3D%222%22 stroke-linecap%3D%22round%22 opacity%3D%22.55%22%3E%3Cpath d%3D%22M40 470 Q120 400 190 360 Q260 320 300 250 Q340 180 420 150 Q470 130 500 60%22%2F%3E%3Cpath d%3D%22M190 360 Q170 290 120 250 Q80 220 60 160%22%2F%3E%3Cpath d%3D%22M300 250 Q290 330 340 390 Q380 430 450 440%22%2F%3E%3Cpath d%3D%22M420 150 Q430 220 480 250%22%2F%3E%3Cpath d%3D%22M120 250 Q160 230 175 190 Q185 160 230 140%22%2F%3E%3Cpath d%3D%22M60 160 l-22 -14 M60 160 l-4 -26 M500 60 l-24 -4 M500 60 l-8 -22 M450 440 l22 10 M450 440 l12 22 M230 140 l-6 -24 M230 140 l22 -12 M340 390 l-14 22%22%2F%3E%3Cg fill%3D%22%239ed4b6%22 stroke%3D%22none%22%3E%3Ccircle cx%3D%2240%22 cy%3D%22470%22 r%3D%229%22%2F%3E%3Ccircle cx%3D%22190%22 cy%3D%22360%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22300%22 cy%3D%22250%22 r%3D%229%22%2F%3E%3Ccircle cx%3D%22420%22 cy%3D%22150%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22120%22 cy%3D%22250%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%2260%22 cy%3D%22160%22 r%3D%225%22%2F%3E%3Ccircle cx%3D%22500%22 cy%3D%2260%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22450%22 cy%3D%22440%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%22230%22 cy%3D%22140%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%22340%22 cy%3D%22390%22 r%3D%225%22%2F%3E%3Ccircle cx%3D%22480%22 cy%3D%22250%22 r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg stroke%3D%22none%22 fill%3D%22%239ed4b6%22 opacity%3D%22.35%22%3E%3Ccircle cx%3D%22300%22 cy%3D%22250%22 r%3D%2218%22%2F%3E%3Ccircle cx%3D%2240%22 cy%3D%22470%22 r%3D%2218%22%2F%3E%3Ccircle cx%3D%22500%22 cy%3D%2260%22 r%3D%2215%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E');
+    --neuro-b: url('data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 520 520%22 fill%3D%22none%22 stroke%3D%22%239ed4b6%22 stroke-width%3D%222%22 stroke-linecap%3D%22round%22 transform%3D%22rotate%28180 260 260%29%22 opacity%3D%22.55%22%3E%3Cpath d%3D%22M40 470 Q120 400 190 360 Q260 320 300 250 Q340 180 420 150 Q470 130 500 60%22%2F%3E%3Cpath d%3D%22M190 360 Q170 290 120 250 Q80 220 60 160%22%2F%3E%3Cpath d%3D%22M300 250 Q290 330 340 390 Q380 430 450 440%22%2F%3E%3Cpath d%3D%22M420 150 Q430 220 480 250%22%2F%3E%3Cpath d%3D%22M120 250 Q160 230 175 190 Q185 160 230 140%22%2F%3E%3Cpath d%3D%22M60 160 l-22 -14 M60 160 l-4 -26 M500 60 l-24 -4 M500 60 l-8 -22 M450 440 l22 10 M450 440 l12 22 M230 140 l-6 -24 M230 140 l22 -12 M340 390 l-14 22%22%2F%3E%3Cg fill%3D%22%239ed4b6%22 stroke%3D%22none%22%3E%3Ccircle cx%3D%2240%22 cy%3D%22470%22 r%3D%229%22%2F%3E%3Ccircle cx%3D%22190%22 cy%3D%22360%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22300%22 cy%3D%22250%22 r%3D%229%22%2F%3E%3Ccircle cx%3D%22420%22 cy%3D%22150%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22120%22 cy%3D%22250%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%2260%22 cy%3D%22160%22 r%3D%225%22%2F%3E%3Ccircle cx%3D%22500%22 cy%3D%2260%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22450%22 cy%3D%22440%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%22230%22 cy%3D%22140%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%22340%22 cy%3D%22390%22 r%3D%225%22%2F%3E%3Ccircle cx%3D%22480%22 cy%3D%22250%22 r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg stroke%3D%22none%22 fill%3D%22%239ed4b6%22 opacity%3D%22.35%22%3E%3Ccircle cx%3D%22300%22 cy%3D%22250%22 r%3D%2218%22%2F%3E%3Ccircle cx%3D%2240%22 cy%3D%22470%22 r%3D%2218%22%2F%3E%3Ccircle cx%3D%22500%22 cy%3D%2260%22 r%3D%2215%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E');
+}
+
+.dark {
+    --neuro-a: url('data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 520 520%22 fill%3D%22none%22 stroke%3D%22%2386d4ae%22 stroke-width%3D%222%22 stroke-linecap%3D%22round%22 opacity%3D%22.16%22%3E%3Cpath d%3D%22M40 470 Q120 400 190 360 Q260 320 300 250 Q340 180 420 150 Q470 130 500 60%22%2F%3E%3Cpath d%3D%22M190 360 Q170 290 120 250 Q80 220 60 160%22%2F%3E%3Cpath d%3D%22M300 250 Q290 330 340 390 Q380 430 450 440%22%2F%3E%3Cpath d%3D%22M420 150 Q430 220 480 250%22%2F%3E%3Cpath d%3D%22M120 250 Q160 230 175 190 Q185 160 230 140%22%2F%3E%3Cpath d%3D%22M60 160 l-22 -14 M60 160 l-4 -26 M500 60 l-24 -4 M500 60 l-8 -22 M450 440 l22 10 M450 440 l12 22 M230 140 l-6 -24 M230 140 l22 -12 M340 390 l-14 22%22%2F%3E%3Cg fill%3D%22%2386d4ae%22 stroke%3D%22none%22%3E%3Ccircle cx%3D%2240%22 cy%3D%22470%22 r%3D%229%22%2F%3E%3Ccircle cx%3D%22190%22 cy%3D%22360%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22300%22 cy%3D%22250%22 r%3D%229%22%2F%3E%3Ccircle cx%3D%22420%22 cy%3D%22150%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22120%22 cy%3D%22250%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%2260%22 cy%3D%22160%22 r%3D%225%22%2F%3E%3Ccircle cx%3D%22500%22 cy%3D%2260%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22450%22 cy%3D%22440%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%22230%22 cy%3D%22140%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%22340%22 cy%3D%22390%22 r%3D%225%22%2F%3E%3Ccircle cx%3D%22480%22 cy%3D%22250%22 r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg stroke%3D%22none%22 fill%3D%22%2386d4ae%22 opacity%3D%22.35%22%3E%3Ccircle cx%3D%22300%22 cy%3D%22250%22 r%3D%2218%22%2F%3E%3Ccircle cx%3D%2240%22 cy%3D%22470%22 r%3D%2218%22%2F%3E%3Ccircle cx%3D%22500%22 cy%3D%2260%22 r%3D%2215%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E');
+    --neuro-b: url('data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 520 520%22 fill%3D%22none%22 stroke%3D%22%2386d4ae%22 stroke-width%3D%222%22 stroke-linecap%3D%22round%22 transform%3D%22rotate%28180 260 260%29%22 opacity%3D%22.16%22%3E%3Cpath d%3D%22M40 470 Q120 400 190 360 Q260 320 300 250 Q340 180 420 150 Q470 130 500 60%22%2F%3E%3Cpath d%3D%22M190 360 Q170 290 120 250 Q80 220 60 160%22%2F%3E%3Cpath d%3D%22M300 250 Q290 330 340 390 Q380 430 450 440%22%2F%3E%3Cpath d%3D%22M420 150 Q430 220 480 250%22%2F%3E%3Cpath d%3D%22M120 250 Q160 230 175 190 Q185 160 230 140%22%2F%3E%3Cpath d%3D%22M60 160 l-22 -14 M60 160 l-4 -26 M500 60 l-24 -4 M500 60 l-8 -22 M450 440 l22 10 M450 440 l12 22 M230 140 l-6 -24 M230 140 l22 -12 M340 390 l-14 22%22%2F%3E%3Cg fill%3D%22%2386d4ae%22 stroke%3D%22none%22%3E%3Ccircle cx%3D%2240%22 cy%3D%22470%22 r%3D%229%22%2F%3E%3Ccircle cx%3D%22190%22 cy%3D%22360%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22300%22 cy%3D%22250%22 r%3D%229%22%2F%3E%3Ccircle cx%3D%22420%22 cy%3D%22150%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22120%22 cy%3D%22250%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%2260%22 cy%3D%22160%22 r%3D%225%22%2F%3E%3Ccircle cx%3D%22500%22 cy%3D%2260%22 r%3D%227%22%2F%3E%3Ccircle cx%3D%22450%22 cy%3D%22440%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%22230%22 cy%3D%22140%22 r%3D%226%22%2F%3E%3Ccircle cx%3D%22340%22 cy%3D%22390%22 r%3D%225%22%2F%3E%3Ccircle cx%3D%22480%22 cy%3D%22250%22 r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg stroke%3D%22none%22 fill%3D%22%2386d4ae%22 opacity%3D%22.35%22%3E%3Ccircle cx%3D%22300%22 cy%3D%22250%22 r%3D%2218%22%2F%3E%3Ccircle cx%3D%2240%22 cy%3D%22470%22 r%3D%2218%22%2F%3E%3Ccircle cx%3D%22500%22 cy%3D%2260%22 r%3D%2215%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E');
+}
+
+
+/* ---- Identidade visual: verde suave + sistema nervoso ---- */
+.app-bg {
+    background-color: var(--color-zinc-50);
+    background-image:
+        var(--neuro-a), var(--neuro-b),
+        radial-gradient(60rem 30rem at 85% -10%, rgb(205 240 222 / .55), transparent 60%),
+        radial-gradient(50rem 28rem at 0% 110%, rgb(224 246 234 / .7), transparent 60%);
+    background-repeat: no-repeat;
+    background-position: right -90px top -70px, left -110px bottom -90px, 0 0, 0 0;
+    background-size: 520px 520px, 460px 460px, auto, auto;
+}
+
+.dark .app-bg {
+    background-color: var(--color-zinc-900);
+    background-image:
+        var(--neuro-a), var(--neuro-b),
+        radial-gradient(60rem 30rem at 85% -10%, rgb(46 125 91 / .16), transparent 60%);
+}
+
+@utility card {
+    @apply rounded-2xl border border-zinc-200/80 bg-white/80 shadow-sm shadow-emerald-200/40 backdrop-blur-sm dark:border-zinc-700/70 dark:bg-zinc-800/60 dark:shadow-none;
+}
+
+@utility hero {
+    @apply card relative overflow-hidden bg-linear-to-br from-emerald-100/80 via-white/80 to-emerald-50/70 p-6 dark:from-emerald-950/40 dark:via-zinc-800/60 dark:to-zinc-800/40;
 }
 
 @layer base {
@@ -43,7 +82,7 @@
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        border-color: var(--color-zinc-200, currentColor);
     }
 }
 

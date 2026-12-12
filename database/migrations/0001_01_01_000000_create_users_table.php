@@ -16,11 +16,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('cpf', 11)->unique();
-            $table->date('birth_date')->nullable();
-            $table->string('phone')->nullable();
-            $table->string('role')->default('user');
-            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->string('phone', 20)->nullable();
+            $table->string('professional_register', 50)->nullable();
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
