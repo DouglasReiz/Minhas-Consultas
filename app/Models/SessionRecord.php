@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'therapist_id', 'patient_id', 'appointment_id', 'performed_at',
-    'complaint', 'points', 'ear', 'material', 'observations',
+    'complaint', 'procedures', 'points', 'ear', 'material', 'observations',
 ])]
 class SessionRecord extends Model
 {
