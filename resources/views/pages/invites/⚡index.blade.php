@@ -67,7 +67,7 @@ new #[Title('Convites')] class extends Component {
 
     <form wire:submit="create" class="card grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
         <flux:input wire:model="name" label="Nome do paciente (opcional)" />
-        <flux:input wire:model="phone" label="WhatsApp (opcional)" placeholder="(24) 99999-9999" />
+        <flux:input wire:model="phone" label="WhatsApp (opcional)" type="tel" mask="{{ \App\Support\Format::PHONE_MASK }}" placeholder="(00) 0 0000-0000" inputmode="numeric" />
         <flux:input wire:model="days" type="number" min="1" max="60" label="Validade (dias)" />
         <div class="flex items-end">
             <flux:button type="submit" variant="primary" class="w-full">Gerar convite</flux:button>

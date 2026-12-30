@@ -155,7 +155,7 @@ new #[Title('Painel')] class extends Component {
             @forelse ($this->recentPatients as $patient)
                 <a href="{{ route('patients.show', $patient) }}" wire:navigate class="flex items-center justify-between border-t border-zinc-100 py-2 first:border-0 dark:border-zinc-800">
                     <span>{{ $patient->name }}</span>
-                    <span class="text-sm text-zinc-500">{{ $patient->phone }}</span>
+                    <span class="text-sm text-zinc-500">{{ \App\Support\Format::phone($patient->phone) }}</span>
                 </a>
             @empty
                 <flux:text>Ainda não há pacientes. Envie um <a class="underline" href="{{ route('invites.index') }}" wire:navigate>convite</a> para começar.</flux:text>

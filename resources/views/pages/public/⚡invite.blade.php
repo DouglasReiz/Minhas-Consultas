@@ -5,6 +5,7 @@ use App\Models\Patient;
 use App\Models\PatientInvite;
 use App\Notifications\NewAnamnesisSubmitted;
 use App\Support\Anamnese;
+use App\Support\Format;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
@@ -50,10 +51,10 @@ new #[Layout('layouts::public'), Title('Ficha do paciente')] class extends Compo
 
         $this->therapistName = $invite->therapist->name;
         $this->name = (string) ($invite->patient?->name ?? $invite->name ?? '');
-        $this->phone = (string) ($invite->patient?->phone ?? $invite->phone ?? '');
+        $this->phone = Format::phone($invite->patient?->phone ?? $invite->phone);
 
         if ($patient = $invite->patient) {
-            $this->cpf = (string) $patient->cpf;
+            $this->cpf = Format::cpf($patient->cpf);
             $this->birth_date = $patient->birth_date?->format('Y-m-d');
             $this->email = (string) $patient->email;
             $this->occupation = (string) $patient->occupation;
@@ -65,13 +66,14 @@ new #[Layout('layouts::public'), Title('Ficha do paciente')] class extends Compo
     public function submit(): void
     {
         $this->cpf = preg_replace('/\D+/', '', $this->cpf);
+        $this->phone = preg_replace('/\D+/', '', $this->phone);
         $this->state_uf = strtoupper($this->state_uf);
 
         $data = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'cpf' => ['nullable', 'digits:11'],
             'birth_date' => ['required', 'date', 'before_or_equal:today'],
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => ['required', 'digits:11'],
             'email' => ['nullable', 'email', 'max:255'],
             'occupation' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:255'],
@@ -148,7 +150,7 @@ new #[Layout('layouts::public'), Title('Ficha do paciente')] class extends Compo
     @elseif ($state === 'done')
         <div class="card border-green-300 p-8 text-center dark:border-green-700">
             <flux:heading size="xl">Tudo certo! ✅</flux:heading>
-            <flux:text class="mt-2">Recebemos a sua ficha. {{ $therapistName }} vai analisá-la e entrará em contato para combinar o atendimento.</flux:text>
+            <flux:text class="mt-2">Recebemos a sua ficha. O(a) terapeuta {{ $therapistName }} vai analisá-la e entrará em contato para combinar o atendimento.</flux:text>
         </div>
     @else
         <div class="hero">
@@ -158,7 +160,7 @@ new #[Layout('layouts::public'), Title('Ficha do paciente')] class extends Compo
                     <x-app-logo-icon class="size-8 text-white" />
                 </span>
                 <flux:heading size="xl" level="1">Olá! Vamos nos conhecer 🌿</flux:heading>
-                <flux:subheading>Atendimento com {{ $therapistName }}. Leva cerca de 5 minutos. Seus dados ficam acessíveis somente a ela(e), com todo o cuidado.</flux:subheading>
+                <flux:subheading>Atendimento com o(a) terapeuta {{ $therapistName }}. Leva cerca de 5 minutos. Seus dados ficam acessíveis somente a ele(a), com todo o cuidado.</flux:subheading>
             </div>
         </div>
 
@@ -168,8 +170,8 @@ new #[Layout('layouts::public'), Title('Ficha do paciente')] class extends Compo
                 <flux:input wire:model="name" label="Nome completo*" autocomplete="name" />
                 <div class="grid gap-4 sm:grid-cols-2">
                     <flux:input wire:model="birth_date" type="date" label="Data de nascimento*" />
-                    <flux:input wire:model="phone" type="tel" label="Telefone / WhatsApp*" autocomplete="tel" />
-                    <flux:input wire:model="cpf" label="CPF" placeholder="Somente números" />
+                    <flux:input wire:model="phone" type="tel" label="Telefone / WhatsApp*" autocomplete="tel" mask="{{ \App\Support\Format::PHONE_MASK }}" placeholder="(00) 0 0000-0000" inputmode="numeric" />
+                    <flux:input wire:model="cpf" label="CPF" mask="{{ \App\Support\Format::CPF_MASK }}" placeholder="000.000.000-00" inputmode="numeric" />
                     <flux:input wire:model="email" type="email" label="E-mail" autocomplete="email" />
                     <flux:input wire:model="occupation" label="Profissão" />
                     <div class="grid grid-cols-3 gap-2">

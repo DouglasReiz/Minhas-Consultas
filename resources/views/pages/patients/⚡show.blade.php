@@ -154,7 +154,7 @@ new #[Title('Paciente')] class extends Component {
         <div>
             <flux:heading size="xl" level="1">{{ $patient->name }}</flux:heading>
             <flux:subheading>
-                {{ $patient->age() ? $patient->age().' anos · ' : '' }}{{ $patient->phone }}{{ $patient->email ? ' · '.$patient->email : '' }}
+                {{ $patient->age() ? $patient->age().' anos · ' : '' }}{{ \App\Support\Format::phone($patient->phone) }}{{ $patient->email ? ' · '.$patient->email : '' }}
             </flux:subheading>
         </div>
         <div class="flex flex-wrap gap-2">

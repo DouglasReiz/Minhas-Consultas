@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Patient;
+use App\Support\Format;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -36,12 +37,15 @@ new #[Title('Paciente')] class extends Component {
                 $this->{$f} = (string) ($patient->{$f} ?? '');
             }
             $this->birth_date = $patient->birth_date?->format('Y-m-d');
+            $this->cpf = Format::cpf($this->cpf);
+            $this->phone = Format::phone($this->phone);
         }
     }
 
     public function save(): void
     {
         $this->cpf = preg_replace('/\D+/', '', $this->cpf);
+        $this->phone = preg_replace('/\D+/', '', $this->phone);
         $this->zip_code = preg_replace('/\D+/', '', $this->zip_code);
         $this->state = strtoupper($this->state);
 
@@ -55,7 +59,7 @@ new #[Title('Paciente')] class extends Component {
                     ->ignore($this->patient?->id),
             ],
             'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
-            'phone' => ['required', 'regex:/^\(\d{2}\) \d{5}-\d{4}$/'],
+            'phone' => ['required', 'digits:11'],
             'email' => ['nullable', 'email', 'max:255'],
             'occupation' => ['nullable', 'string', 'max:255'],
             'zip_code' => ['nullable', 'digits:8'],
@@ -68,14 +72,12 @@ new #[Title('Paciente')] class extends Component {
             'notes' => ['nullable', 'string', 'max:5000'],
             'active' => ['boolean'],
         ], [
-            'phone.regex' => 'Informe o telefone com DDD e 11 números.',
+            'phone.digits' => 'Informe o telefone com DDD e 11 números.',
         ], ['cpf' => 'CPF', 'zip_code' => 'CEP', 'birth_date' => 'data de nascimento']);
 
         $data = array_map(fn($v) => $v === '' ? null : $v, $data);
 
-        $data['phone'] = preg_replace('/\D/', '', $data['phone']); // 24999998888
 
-        $this->phone = preg_replace('/^(\d{2})(\d{5})(\d{4})$/', '($1) $2-$3', $patient->phone ?? '');
 
         $patient = $this->patient?->exists
             ? tap($this->patient)->update($data)
@@ -92,9 +94,9 @@ new #[Title('Paciente')] class extends Component {
     <form wire:submit="save" class="flex flex-col gap-6">
         <div class="grid gap-4 sm:grid-cols-2">
             <flux:input wire:model="name" label="Nome completo*" class="sm:col-span-2" />
-            <flux:input wire:model="cpf" label="CPF" placeholder="Somente números" />
+            <flux:input wire:model="cpf" label="CPF" mask="{{ \App\Support\Format::CPF_MASK }}" placeholder="000.000.000-00" inputmode="numeric" />
             <flux:input wire:model="birth_date" type="date" label="Data de nascimento" />
-            <flux:input wire:model="phone" label="Telefone / WhatsApp" mask="(99) 99999-9999" placeholder="(00) 00000-0000" type="tel" inputmode="numeric" />
+            <flux:input wire:model="phone" label="Telefone / WhatsApp" type="tel" mask="{{ \App\Support\Format::PHONE_MASK }}" placeholder="(00) 0 0000-0000" inputmode="numeric" />
             <flux:input wire:model="email" type="email" label="E-mail" />
             <flux:input wire:model="occupation" label="Profissão" class="sm:col-span-2" />
         </div>
@@ -110,7 +112,7 @@ new #[Title('Paciente')] class extends Component {
             <flux:input wire:model="state" label="UF" maxlength="2" />
         </div>
 
-        <flux:textarea wire:model="notes" label="Observações do terapeuta" rows="4" />
+        <flux:textarea wire:model="notes" label="Observações do(a) terapeuta" rows="4" />
         <flux:switch wire:model="active" label="Paciente ativo" />
 
         <div class="flex justify-end gap-2">

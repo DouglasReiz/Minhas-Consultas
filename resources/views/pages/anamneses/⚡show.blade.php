@@ -92,7 +92,7 @@ new #[Title('Anamnese')] class extends Component {
     </flux:text>
 
     <section class="flex flex-col gap-3">
-        <flux:textarea wire:model="therapist_notes" label="Anotações do terapeuta" rows="4" />
+        <flux:textarea wire:model="therapist_notes" label="Anotações do(a) terapeuta" rows="4" />
         <div class="flex flex-wrap justify-end gap-2">
             <flux:button wire:click="saveNotes">Salvar anotações</flux:button>
             @if ($anamnesis->status === \App\Enums\AnamnesisStatus::Pending)

@@ -34,7 +34,7 @@ return [
         [
             'title' => 'Observações',
             'questions' => [
-                ['key' => 'observacoes', 'label' => 'Há algo mais que você gostaria que o terapeuta soubesse?', 'type' => 'textarea', 'required' => false],
+                ['key' => 'observacoes', 'label' => 'Há algo mais que você gostaria que o(a) terapeuta soubesse?', 'type' => 'textarea', 'required' => false],
                 ['key' => 'disponibilidade', 'label' => 'Melhores dias e horários para atendimento', 'type' => 'textarea', 'required' => false],
             ],
         ],

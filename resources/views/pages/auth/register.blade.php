@@ -37,7 +37,7 @@
                 :value="old('phone')"
                 type="tel"
                 autocomplete="tel"
-                placeholder="(24) 99999-9999"
+                mask="{{ \App\Support\Format::PHONE_MASK }}" placeholder="(00) 0 0000-0000" inputmode="numeric"
             />
 
             <!-- Password -->

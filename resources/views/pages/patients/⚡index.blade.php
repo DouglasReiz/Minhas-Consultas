@@ -63,7 +63,7 @@ new #[Title('Pacientes')] class extends Component {
                             <a href="{{ route('patients.show', $patient) }}" wire:navigate class="hover:underline">{{ $patient->name }}</a>
                             @unless ($patient->active) <flux:badge size="sm" color="zinc">Inativo</flux:badge> @endunless
                         </td>
-                        <td class="p-3">{{ $patient->phone ?? $patient->email ?? '—' }}</td>
+                        <td class="p-3">{{ ($patient->phone ? \App\Support\Format::phone($patient->phone) : $patient->email) ?? '—' }}</td>
                         <td class="p-3">{{ $patient->appointments_count }}</td>
                         <td class="p-3">{{ $patient->session_records_count }}</td>
                         <td class="p-3 text-right"><flux:button size="sm" :href="route('patients.show', $patient)" wire:navigate>Abrir</flux:button></td>

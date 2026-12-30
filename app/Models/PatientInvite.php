@@ -78,11 +78,20 @@ class PatientInvite extends Model
 
     public function message(): string
     {
-        $greeting = $this->name ? "Olá, {$this->name}!" : 'Olá!';
-
-        return "{$greeting} Aqui é {$this->therapist->name}. Para organizar seu atendimento, "
-            ."preencha seus dados e a ficha de anamnese neste link (válido até "
-            .$this->expires_at->format('d/m/Y')."): {$this->url()}";
+        return implode("\n", [
+            'Olá! Seja muito bem-vindo(a)! 🌿',
+            '',
+            "Eu sou {$this->therapist->name}, terapeuta auricular.",
+            '',
+            'Para que eu possa conhecer melhor você e preparar seu atendimento, peço que preencha seus dados e a ficha de anamnese pelo link abaixo.',
+            '',
+            '🔗 Ficha de atendimento:',
+            $this->url(),
+            '',
+            "📅 Link disponível até {$this->expires_at->format('d/m/Y')}.",
+            '',
+            'Agradeço pela confiança! Será um prazer cuidar de você. 💚',
+        ]);
     }
 
     public function whatsappLink(): string
@@ -102,6 +111,11 @@ class PatientInvite extends Model
             $digits = '55'.$digits; // DDI do Brasil
         }
 
-        return 'https://wa.me/'.($digits ?? '').($text ? '?text='.rawurlencode($text) : '');
+        $query = array_filter([
+            'phone' => $digits,
+            'text' => $text,
+        ], fn ($value) => $value !== null && $value !== '');
+
+        return 'https://api.whatsapp.com/send?'.http_build_query($query, '', '&', PHP_QUERY_RFC3986);
     }
 }
